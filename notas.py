@@ -7,6 +7,53 @@ Usa solo datos reales del estudio (precios, proyectos, procesos).
 
 NOTES = [
     dict(
+        slug="remote-interior-design-new-build-home",
+        lang="en",
+        title="Remote interior design for a new-build home in the US: how we worked KOPKO in Florida",
+        desc="How Calmo Interior designs new-build homes in the United States remotely: the KOPKO case in St. Petersburg, Florida, what a full interior design covers, and prices in US dollars.",
+        date="2026-12-11", img="kopko-2",
+        body="""
+<p class="lead">A new build is the best moment to design the interiors: every finish, light and built-in can be decided before construction locks it in. Calmo Interior does this remotely for homes in the United States, at <b>US$25 per square meter</b> (about US$2.30 per sq ft), from US$840.</p>
+
+<h2>KOPKO, St. Petersburg, Florida</h2>
+<p><a href="/kopko">KOPKO</a> is the interior design for a new-build home in St. Petersburg, Florida. The scope was full construction documents and FF&amp;E (furniture, fixtures and equipment).</p>
+<p>We defined every interior space: materials and finishes, millwork, lighting, furniture, textiles and accessories, with one identity throughout the house. The result is a restrained palette, custom pieces and art with character; an elegant home made for everyday life.</p>
+
+<h2>Why design the interiors during construction</h2>
+<ul>
+<li><b>Millwork and lighting are drawn once.</b> Built-ins and light fixtures go into the documents the builder works from, instead of being added later.</li>
+<li><b>One identity for the whole house.</b> Finishes, furniture and art are chosen together, so rooms read as one home.</li>
+<li><b>Fewer decisions on site.</b> With everything specified, the builder and suppliers have what they need to execute it as designed.</li>
+</ul>
+
+<h2>How it works from Mexico</h2>
+<p>Our studio is in Guadalajara. We meet by video call, work from your architectural plans, and share every decision in writing and in renders for your approval. We work this way with clients in the United States, Guatemala and Spain. Payment is by card in US dollars, from the quote form.</p>
+
+<h2>Prices</h2>
+<table>
+<tr><th></th><th>Full interior design</th><th>Per-space consultation</th></tr>
+<tr><td>Price</td><td>US$25/m², minimum US$840</td><td>US$17/m², minimum US$450 per space</td></tr>
+<tr><td>Best for</td><td>New builds, renovations, whole homes</td><td>One room up to 30 m² that you carry out yourself</td></tr>
+<tr><td>Delivery</td><td>4 to 8 weeks</td><td>10 business days</td></tr>
+<tr><td>How it starts</td><td>US$70 discovery call</td><td>Pay and book your video call</td></tr>
+</table>
+<p>Examples, calculated the same way our quote form does:</p>
+<ul>
+<li><b>A 200 m² home</b> (about 2,150 sq ft): US$5,000.</li>
+<li><b>A 350 m² home</b> (about 3,770 sq ft): US$8,750.</li>
+</ul>
+<p>Construction and furniture are paid separately, directly to the builder or supplier. If you like, we buy the furniture for you for 15% of its value. Get your exact price in the <a href="/cotizar?lang=en">quote form</a>.</p>
+""",
+        faq=[
+            ("Can a designer in Mexico do the interiors for my home in the US?",
+             "Yes. Calmo Interior designed KOPKO, a new-build home in St. Petersburg, Florida, remotely from Guadalajara. Meetings are by video call and payment is by card in US dollars."),
+            ("How much does interior design for a new-build home cost?",
+             "At Calmo Interior, full interior design is US$25 per square meter (about US$2.30 per sq ft) with a US$840 minimum. A 200 m² home is US$5,000."),
+            ("What is FF&E?",
+             "Furniture, fixtures and equipment: the furniture, lighting, textiles and accessories specified for a project, as we did for KOPKO."),
+        ],
+    ),
+    dict(
         slug="diseno-de-interiores-en-guatemala",
         title="Diseño de interiores en Guatemala: remodelar un departamento a distancia",
         desc="Cómo diseñamos la remodelación de un departamento en Ciudad de Guatemala desde Calmo Interior: el caso D11, cómo funciona el trabajo a distancia y precios en pesos y dólares.",
