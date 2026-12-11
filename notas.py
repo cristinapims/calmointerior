@@ -7,6 +7,52 @@ Usa solo datos reales del estudio (precios, proyectos, procesos).
 
 NOTES = [
     dict(
+        slug="interior-design-los-cabos",
+        lang="en",
+        title="Interior design in Los Cabos: how we work and what it costs",
+        desc="Designing a home in Los Cabos with Calmo Interior: what we did at CASACABO in San José del Cabo, how remote design works, and real prices in US dollars.",
+        date="2026-12-11", img="casacabo-1",
+        body="""
+<p class="lead">Calmo Interior designs homes in Los Cabos remotely from our studio in Guadalajara, with on-site supervision available anywhere in Mexico. A single room costs <b>US$450</b>; a full home is <b>US$25 per square meter</b>, from US$840. Below is how it works, using our house in San José del Cabo as the example.</p>
+
+<h2>CASACABO, San José del Cabo</h2>
+<p><a href="/casacabo">CASACABO</a> is a 2025 residence we designed with SAND Arquitectos. Architecture and interiors were worked out together from day one, so the house and what goes inside it were never two separate decisions.</p>
+<p>The brief was a home that felt natural and tied to the desert and the sea. We used handcrafted pieces in local materials, marble and dark wood, and kept the interiors bright so they open straight onto the terrace and the pool.</p>
+
+<h2>Designing from a distance</h2>
+<p>Many Los Cabos homes belong to people who live somewhere else for part of the year. Our process is built for that: we meet by video call, share every decision in writing and in renders, and you approve from wherever you are. We already work this way with clients in the United States, Guatemala and Spain.</p>
+<p>When the project needs someone on site, we supervise construction anywhere in Mexico. That service is quoted separately, by location and scope. We can also buy the furniture for you, for 15% of its value.</p>
+
+<h2>Prices in US dollars</h2>
+<table>
+<tr><th></th><th>Per-space consultation</th><th>Full interior design</th></tr>
+<tr><td>Price</td><td>US$17/m², minimum US$450 per space</td><td>US$25/m², minimum US$840</td></tr>
+<tr><td>Best for</td><td>One room up to 30 m² that you carry out yourself</td><td>A whole home, a renovation or new construction</td></tr>
+<tr><td>Delivery</td><td>10 business days</td><td>4 to 8 weeks</td></tr>
+<tr><td>How it starts</td><td>Pay and book your video call</td><td>US$70 discovery call</td></tr>
+</table>
+<p>Some examples, calculated the same way our quote form does:</p>
+<ul>
+<li><b>A 25 m² bedroom</b>, consultation: US$450.</li>
+<li><b>A 45 m² living and dining room</b>, consultation: US$900 (a space over 30 m² counts as two).</li>
+<li><b>A 250 m² home</b>, full design: US$6,250.</li>
+<li><b>A 400 m² home</b>, full design: US$10,000.</li>
+</ul>
+<p>Construction and furniture are paid separately, directly to the builder or supplier. Your exact price is in the <a href="/cotizar?lang=en">quote form</a>, where you also book and pay by card.</p>
+
+<h2>Which one do you need?</h2>
+<p>If you are furnishing or refreshing one room, the consultation is enough: you get a moodboard, color palette, layout, furniture and lighting with shopping links, and three renders. If you are building, renovating or furnishing a whole house, the full design covers concept, materials, furniture, lighting, renders and the specifications to build it.</p>
+""",
+        faq=[
+            ("Do you design homes in Los Cabos?",
+             "Yes. We designed CASACABO in San José del Cabo with SAND Arquitectos, and we work remotely with clients anywhere in Mexico and abroad. On-site supervision is available anywhere in Mexico."),
+            ("How much does an interior designer cost for a home in Los Cabos?",
+             "At Calmo Interior, full interior design is US$25 per square meter with a US$840 minimum, so a 250 m² home is US$6,250. A single room up to 30 m² is US$450."),
+            ("Can I work with you if I don't live in Mexico?",
+             "Yes. Meetings are by video call, you approve decisions in writing and in renders, and you pay by card. We have clients in the United States, Guatemala and Spain."),
+        ],
+    ),
+    dict(
         slug="cuanto-cuesta-un-disenador-de-interiores-en-guadalajara",
         title="¿Cuánto cuesta un diseñador de interiores en Guadalajara?",
         desc="Precios reales de Calmo Interior en 2026: asesoría por espacio desde MX$8,000 y proyecto integral a MX$450/m². Ejemplos con metros cuadrados y qué incluye cada uno.",

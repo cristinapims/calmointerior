@@ -13,6 +13,7 @@ El orden de PROJECTS es el orden en que aparecen en el sitio.
 from html import escape
 from pathlib import Path
 import json
+import re
 from notas import NOTES
 
 ROOT = Path(__file__).parent
@@ -453,16 +454,21 @@ def quote():
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 
 
-def fecha(d):
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+
+def fecha(d, lang="es"):
     y, m, dd = d.split("-")
+    if lang == "en":
+        return "%s %d, %s" % (MONTHS[int(m) - 1], int(dd), y)
     return "%d de %s de %s" % (int(dd), MESES[int(m) - 1], y)
 
 
 def notes_index():
     items = "".join(f'''<a class="note-card reveal" href="/notas/{n["slug"]}"><figure>{img("/assets/img/%s.jpg" % n["img"], n["title"])}</figure>
-<div><span class="small muted">{fecha(n["date"])}</span><h2>{n["title"]}</h2><p>{n["desc"]}</p></div></a>''' for n in NOTES)
+<div><span class="small muted">{fecha(n["date"], n.get("lang", "es"))}{" · English" if n.get("lang") == "en" else ""}</span><h2>{n["title"]}</h2><p>{n["desc"]}</p></div></a>''' for n in NOTES)
     body = f'''<section class="wrap page-head">{bi("Notas", "Notes", "h1", "page-title")}
-{bi("Respuestas claras a lo que más nos preguntan: precios, procesos y cómo elegir. Por la arquitecta Cristina Pimentel.", "Clear answers to what we get asked most: prices, process and how to choose. By architect Cristina Pimentel. Written in Spanish.", "p")}</section>
+{bi("Respuestas claras a lo que más nos preguntan: precios, procesos y cómo elegir. Por la arquitecta Cristina Pimentel.", "Clear answers to what we get asked most: prices, process and how to choose. By architect Cristina Pimentel. Mostly in Spanish.", "p")}</section>
 <section class="sec tight" style="padding-top:0"><div class="wrap notes">{items}</div></section>
 {cta_block()}'''
     ld = {"@context": "https://schema.org", "@type": "Blog", "name": "Notas · Calmo Interior", "url": SITE + "/notas",
@@ -474,28 +480,34 @@ def notes_index():
 
 
 def note(n):
+    en = n.get("lang") == "en"
     faq_items = [(q, q, a, a) for q, a in n["faq"]]
     faq_html, faq_ld = faq(faq_items)
     url = SITE + "/notas/" + n["slug"]
+    by = "By Cristina Pimentel, architect" if en else "Por Cristina Pimentel, arquitecta"
     body = f'''<article class="wrap note">
-<a class="link" href="/notas" style="margin-bottom:28px">← Notas</a>
+<a class="link" href="/notas" style="margin-bottom:28px">← {"Notes" if en else "Notas"}</a>
 <h1>{n["title"]}</h1>
-<p class="small muted note-by">Por Cristina Pimentel, arquitecta · Calmo Interior · {fecha(n["date"])}</p>
+<p class="small muted note-by">{by} · Calmo Interior · {fecha(n["date"], n.get("lang", "es"))}</p>
 <figure class="note-img">{img("/assets/img/%s.jpg" % n["img"], n["title"], eager=True)}</figure>
 <div class="note-body">{n["body"]}
-<h2>Preguntas frecuentes</h2>{faq_html}</div>
+<h2>{"Frequently asked questions" if en else "Preguntas frecuentes"}</h2>{faq_html}</div>
 </article><div style="height:clamp(56px,8vw,110px)"></div>
 {cta_block()}'''
     art = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": n["title"], "description": n["desc"],
-           "datePublished": n["date"], "dateModified": n["date"], "inLanguage": "es-MX", "mainEntityOfPage": url,
+           "datePublished": n["date"], "dateModified": n["date"], "inLanguage": "en" if en else "es-MX", "mainEntityOfPage": url,
            "image": SITE + "/assets/img/%s.jpg" % n["img"],
-           "author": {"@type": "Person", "name": "Cristina Pimentel", "jobTitle": "Arquitecta y diseñadora de interiores", "url": SITE + "/nosotros"},
+           "author": {"@type": "Person", "name": "Cristina Pimentel", "jobTitle": "Architect and interior designer" if en else "Arquitecta y diseñadora de interiores", "url": SITE + "/nosotros"},
            "publisher": {"@type": "Organization", "name": "Calmo Interior", "logo": {"@type": "ImageObject", "url": SITE + "/favicon.png"}}}
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Notas", "item": SITE + "/notas"},
         {"@type": "ListItem", "position": 2, "name": n["title"], "item": url}]}
-    return page("notas/" + n["slug"], (n["title"] + " · Calmo Interior", n["title"] + " · Calmo Interior"), (n["desc"], n["desc"]),
+    html = page("notas/" + n["slug"], (n["title"] + " · Calmo Interior", n["title"] + " · Calmo Interior"), (n["desc"], n["desc"]),
                 body, active="notas", og_img="/assets/img/%s.jpg" % n["img"], extra_ld=[art, faq_ld, crumbs], og_type="article")
+    if en:  # artículo solo en inglés: sin versión alterna en español
+        html = html.replace('<html lang="es">', '<html lang="en">').replace('content="es_MX"', 'content="en_US"', 1)
+        html = re.sub(r'<link rel="alternate" hreflang[^>]*>', "", html)
+    return html
 
 
 def notfound():
