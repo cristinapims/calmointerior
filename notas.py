@@ -7,6 +7,46 @@ Usa solo datos reales del estudio (precios, proyectos, procesos).
 
 NOTES = [
     dict(
+        slug="interiorismo-para-hospitalidad",
+        title="Interiorismo para hoteles, restaurantes y haciendas: cómo diseñamos espacios de hospitalidad",
+        desc="Cómo trabaja Calmo Interior un proyecto de hospitalidad: el caso de Hacienda Agavos en Guanajuato, qué se diseña, cuánto cuesta por metro cuadrado y cómo empezar.",
+        date="2026-12-11", img="hacienda-agavos-1",
+        body="""
+<p class="lead">En un espacio de hospitalidad el interiorismo es parte de lo que vendes: es lo primero que siente quien llega. En Calmo Interior diseñamos hoteles, haciendas y espacios para recibir como proyecto integral, a <b>MX$450 por metro cuadrado</b>, con supervisión de obra opcional en cualquier parte de México.</p>
+
+<h2>Hacienda Agavos, Guanajuato</h2>
+<p><a href="/hacienda-agavos">Hacienda Agavos</a> es un proyecto de 2024 para una hacienda familiar rodeada de campos de agave, dedicada a la producción de tequila en Guanajuato.</p>
+<p>Materiales locales, texturas hechas a mano y una paleta cálida reinterpretan la arquitectura de hacienda sin volverla museo. Cada espacio está pensado para recibir y para hacer una pausa entre los agaves: un lugar donde la historia de la familia y el paisaje se viven de cerca.</p>
+
+<h2>Qué cambia frente a una casa</h2>
+<ul>
+<li><b>La historia del lugar manda.</b> En Agavos, la familia, el tequila y el paisaje son el punto de partida; los materiales y la paleta salen de ahí.</li>
+<li><b>Se diseña para muchas personas.</b> Los espacios tienen que recibir, guiar y dar ganas de quedarse, no solo verse bien.</li>
+<li><b>Todo va especificado.</b> Materiales, carpinterías, mobiliario e iluminación quedan definidos para que el contratista y los proveedores lo ejecuten igual a lo diseñado.</li>
+</ul>
+
+<h2>Qué incluye el proyecto integral</h2>
+<p>Concepto y distribución; materiales, colores, mobiliario e iluminación; renders del proyecto y especificaciones completas para construirlo. Trabajamos con una red de renderistas, carpinteros, proveedores y contratistas que conocemos bien.</p>
+<p>Fuera del diseño, y si lo necesitas: supervisión de obra en cualquier parte de México (se cotiza según ubicación y alcance) y compra del mobiliario por ti, con un 15% sobre su valor. La obra y los muebles se pagan aparte, directo a quien los hace o los vende.</p>
+
+<h2>Cuánto cuesta</h2>
+<p>El proyecto integral cuesta MX$450/m², con un mínimo de MX$15,000, y empieza con una llamada de descubrimiento de MX$1,200. Ejemplos con el mismo cálculo del cotizador:</p>
+<ul>
+<li><b>Un restaurante o café de 120 m²:</b> MX$54,000.</li>
+<li><b>Un lobby y áreas comunes de 250 m²:</b> MX$112,500.</li>
+</ul>
+<p>El tiempo de diseño va de 4 a 8 semanas según el tamaño. En el <a href="/cotizar">cotizador</a> eliges "Hotel u hospitalidad", ves tu precio aproximado y agendas la llamada.</p>
+""",
+        faq=[
+            ("¿Diseñan hoteles y restaurantes?",
+             "Sí. Calmo Interior hace proyectos residenciales y de hospitalidad, como Hacienda Agavos en Guanajuato. Trabajamos en todo México y en el extranjero."),
+            ("¿Cuánto cuesta el interiorismo de un restaurante u hotel?",
+             "El proyecto integral cuesta MX$450 por metro cuadrado con un mínimo de MX$15,000. Un restaurante de 120 m² sale en MX$54,000. La obra y el mobiliario se pagan aparte."),
+            ("¿Supervisan la obra?",
+             "Sí, en cualquier parte de México. La supervisión se cotiza aparte según ubicación y alcance."),
+        ],
+    ),
+    dict(
         slug="diseno-de-interiores-en-ciudad-de-mexico",
         title="Diseño de interiores en Ciudad de México: cómo trabajamos un departamento completo",
         desc="Cómo diseñamos un departamento en CDMX desde Calmo Interior: el caso de DEPTO A+N, qué incluye un proyecto integral, precios por metro cuadrado y supervisión de obra.",
