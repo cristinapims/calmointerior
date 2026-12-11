@@ -7,6 +7,55 @@ Usa solo datos reales del estudio (precios, proyectos, procesos).
 
 NOTES = [
     dict(
+        slug="diseno-de-interiores-en-guatemala",
+        title="Diseño de interiores en Guatemala: remodelar un departamento a distancia",
+        desc="Cómo diseñamos la remodelación de un departamento en Ciudad de Guatemala desde Calmo Interior: el caso D11, cómo funciona el trabajo a distancia y precios en pesos y dólares.",
+        date="2026-12-11", img="d11-4",
+        body="""
+<p class="lead">Calmo Interior diseña departamentos y casas en Guatemala a distancia, desde nuestro estudio en Guadalajara. Puedes diseñar un solo espacio desde <b>US$450</b> (MX$8,000) o el departamento completo a <b>US$25/m²</b> (MX$450/m²). Te explico cómo, con D11, una remodelación que hicimos en Ciudad de Guatemala.</p>
+
+<h2>D11, Ciudad de Guatemala</h2>
+<p><a href="/d11">D11</a> es la remodelación de un departamento en 2026. La madera y los tonos cálidos le dan carácter a una sala y un comedor abiertos a la ciudad.</p>
+<p>La luz natural convive con lámparas colgantes y luz indirecta. Madera, textiles y mobiliario se equilibran para un interior cálido, con lugar para conversar y reunirse alrededor de la mesa.</p>
+
+<h2>Cómo funciona a distancia</h2>
+<ul>
+<li><b>Videollamadas</b> para conocer el espacio, tu forma de vivir y lo que quieres cambiar.</li>
+<li><b>Fotos, medidas y planos</b> que nos compartes; con eso trabajamos la distribución.</li>
+<li><b>Renders y documentos</b> para que veas cada decisión antes de comprar o construir.</li>
+<li><b>Pago con tarjeta</b> en pesos o dólares, desde el cotizador.</li>
+</ul>
+<p>Además de Guatemala, trabajamos así con clientes en México, Estados Unidos y España.</p>
+
+<h2>Remodelación: proyecto integral</h2>
+<p>Cuando hay obra (cambiar pisos, carpinterías, iluminación o baños), lo que conviene es el proyecto integral: concepto y distribución; materiales, colores, mobiliario e iluminación; renders y especificaciones completas para que tu contratista lo construya como se diseñó. La obra y los muebles se pagan aparte, directo a quien los hace o los vende.</p>
+<p>Si solo quieres renovar un cuarto sin obra, la asesoría por espacio es suficiente: moodboard, paleta de color, distribución, muebles e iluminación con links de compra y 3 renders.</p>
+
+<h2>Precios</h2>
+<table>
+<tr><th></th><th>Asesoría por espacio</th><th>Proyecto integral</th></tr>
+<tr><td>En dólares</td><td>US$17/m², mínimo US$450</td><td>US$25/m², mínimo US$840</td></tr>
+<tr><td>En pesos</td><td>MX$300/m², mínimo MX$8,000</td><td>MX$450/m², mínimo MX$15,000</td></tr>
+<tr><td>Entrega</td><td>10 días hábiles</td><td>De 4 a 8 semanas</td></tr>
+<tr><td>Cómo empieza</td><td>Pagas y agendas tu videollamada</td><td>Llamada de descubrimiento de US$70 (MX$1,200)</td></tr>
+</table>
+<p>Ejemplos con el mismo cálculo del cotizador:</p>
+<ul>
+<li><b>Una sala de 25 m²</b>, asesoría: US$450 (MX$8,000).</li>
+<li><b>Un departamento de 100 m²</b>, proyecto integral: US$2,500 (MX$45,000).</li>
+</ul>
+<p>Tu precio exacto sale en el <a href="/cotizar">cotizador</a>, en pesos y en dólares, y ahí mismo eliges con qué moneda pagar.</p>
+""",
+        faq=[
+            ("¿Hacen diseño de interiores en Guatemala?",
+             "Sí. Diseñamos D11, la remodelación de un departamento en Ciudad de Guatemala, y trabajamos a distancia por videollamada desde Guadalajara."),
+            ("¿Cuánto cuesta diseñar la remodelación de un departamento?",
+             "El proyecto integral cuesta US$25 por metro cuadrado (MX$450/m²). Un departamento de 100 m² sale en US$2,500. La obra y los muebles se pagan aparte."),
+            ("¿Puedo pagar en dólares?",
+             "Sí. Pagas con tarjeta desde el cotizador, en pesos mexicanos o en dólares."),
+        ],
+    ),
+    dict(
         slug="interiorismo-para-hospitalidad",
         title="Interiorismo para hoteles, restaurantes y haciendas: cómo diseñamos espacios de hospitalidad",
         desc="Cómo trabaja Calmo Interior un proyecto de hospitalidad: el caso de Hacienda Agavos en Guanajuato, qué se diseña, cuánto cuesta por metro cuadrado y cómo empezar.",
