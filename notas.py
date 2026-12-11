@@ -7,6 +7,49 @@ Usa solo datos reales del estudio (precios, proyectos, procesos).
 
 NOTES = [
     dict(
+        slug="diseno-de-interiores-en-ciudad-de-mexico",
+        title="Diseño de interiores en Ciudad de México: cómo trabajamos un departamento completo",
+        desc="Cómo diseñamos un departamento en CDMX desde Calmo Interior: el caso de DEPTO A+N, qué incluye un proyecto integral, precios por metro cuadrado y supervisión de obra.",
+        date="2026-12-11", img="depto-an-4",
+        body="""
+<p class="lead">Desde nuestro estudio en Guadalajara diseñamos departamentos en Ciudad de México con dos servicios: <b>asesoría por espacio</b> desde MX$8,000, en línea, y <b>proyecto integral</b> a MX$450/m², con supervisión de obra opcional en cualquier parte de México. Te cuento cómo, con nuestro proyecto más reciente en la ciudad.</p>
+
+<h2>DEPTO A+N, Ciudad de México</h2>
+<p><a href="/depto-an">DEPTO A+N</a> es un departamento familiar de 2026 con vista abierta a la ciudad. El alcance fue el interiorismo completo: carpinterías, mobiliario e iluminación.</p>
+<p>Lo pensamos alrededor de la madera de nogal, que envuelve muros, puertas y libreros, y de una paleta de terracotas, verdes y crema que lo vuelve cálido a cualquier hora del día. La sala y el comedor comparten una sola luz, con piezas de piedra y mármol rojizo como contrapunto. La recámara principal, el estudio y la sala de TV siguen la misma línea; el baño de visitas se atreve un poco más, en vino y travertino.</p>
+
+<h2>Una sola idea para todo el departamento</h2>
+<p>En un departamento los espacios se ven entre sí, así que conviene decidirlos juntos. En A+N, el nogal y la paleta de color son el hilo que une sala, comedor, recámaras y estudio. Eso es lo que resuelve un proyecto integral: materiales, colores, mobiliario e iluminación definidos como una sola decisión, no cuarto por cuarto.</p>
+
+<h2>Cuánto cuesta</h2>
+<table>
+<tr><th></th><th>Asesoría por espacio</th><th>Proyecto integral</th></tr>
+<tr><td>Precio</td><td>MX$300/m², mínimo MX$8,000 por espacio</td><td>MX$450/m², mínimo MX$15,000</td></tr>
+<tr><td>Para</td><td>Un cuarto de hasta 30 m² que ejecutas tú</td><td>Un departamento completo, remodelación o carpintería a medida</td></tr>
+<tr><td>Entrega</td><td>10 días hábiles</td><td>De 4 a 8 semanas</td></tr>
+<tr><td>Cómo empieza</td><td>Pagas y agendas tu videollamada</td><td>Llamada de descubrimiento de MX$1,200</td></tr>
+</table>
+<p>Ejemplos con el mismo cálculo del cotizador:</p>
+<ul>
+<li><b>Un estudio o recámara de 20 m²</b>, asesoría: MX$8,000.</li>
+<li><b>Un departamento de 90 m²</b>, proyecto integral: MX$40,500.</li>
+<li><b>Un departamento de 140 m²</b>, proyecto integral: MX$63,000.</li>
+</ul>
+<p>La obra y los muebles se pagan aparte, directo a quien los hace o los vende. Tu precio exacto sale en el <a href="/cotizar">cotizador</a>, donde también agendas y pagas con tarjeta.</p>
+
+<h2>¿Y si no estás en Guadalajara?</h2>
+<p>No hace falta. Las reuniones son por videollamada y cada decisión te llega por escrito y en renders. Si el proyecto lleva obra, la supervisamos en cualquier parte de México; se cotiza según ubicación y alcance. También podemos comprar el mobiliario por ti, con un 15% sobre su valor.</p>
+""",
+        faq=[
+            ("¿Hacen diseño de interiores en Ciudad de México?",
+             "Sí. Diseñamos DEPTO A+N en Ciudad de México en 2026 y trabajamos en todo el país. La supervisión de obra está disponible en cualquier parte de México."),
+            ("¿Cuánto cuesta diseñar un departamento completo en CDMX?",
+             "En Calmo Interior, el proyecto integral cuesta MX$450 por metro cuadrado con un mínimo de MX$15,000. Un departamento de 90 m² sale en MX$40,500."),
+            ("¿Puedo diseñar solo un cuarto?",
+             "Sí. La asesoría por espacio cuesta MX$8,000 por un espacio de hasta 30 m², es en línea y se entrega en 10 días hábiles."),
+        ],
+    ),
+    dict(
         slug="interior-design-los-cabos",
         lang="en",
         title="Interior design in Los Cabos: how we work and what it costs",
