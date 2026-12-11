@@ -26,7 +26,7 @@ MAPS = "https://www.google.com/maps/place/Calmo+Interior/@20.7016733,-103.376762
 PROJECTS = [
     dict(
         slug="depto-an", name="DEPTO A+N",
-        loc=("México", "Mexico"),
+        loc=("Ciudad de México", "Mexico City"),
         meta=("2026 · Residencial", "2026 · Residential"),
         copy=(
             ["Un departamento familiar con vista abierta a la ciudad. Lo pensamos alrededor de la madera de nogal, que envuelve muros, puertas y libreros, y de una paleta de terracotas, verdes y crema que lo vuelve cálido a cualquier hora del día.",
@@ -416,7 +416,7 @@ def guides():
     return page("guias", ("Guías de diseño · Calmo Interior", "Design guides · Calmo Interior"),
                 ("Guías descargables de interiorismo para diseñar tu espacio a tu ritmo, con el criterio de Calmo Interior. Próximamente.",
                  "Downloadable interior design guides to design your space at your own pace, with Calmo Interior’s approach. Coming soon."),
-                body, active="guias", og_img="/assets/img/guias.jpg")
+                body, active="guias", og_img="/assets/img/guias.jpg", noindex=True)
 
 
 def contact():
@@ -522,7 +522,7 @@ def main():
     (ROOT / "notas").mkdir(exist_ok=True)
     for n in NOTES:
         out["notas/" + n["slug"]] = note(n)
-    pages = list(out.keys())
+    pages = [k for k in out.keys() if k != "guias"]  # guias: noindex hasta que salgan
     out["404"] = notfound()
     for name, html in out.items():
         dest = ROOT / ("notas/index.html" if name == "notas" else f"{name}.html")
