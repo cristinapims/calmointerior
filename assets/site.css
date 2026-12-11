@@ -275,3 +275,12 @@ label.l{display:block;font-size:11px;letter-spacing:.16em;text-transform:upperca
   .foot .legal{flex-direction:column;gap:6px}
   .result .pay .btn{width:100%}
 }
+
+/* preguntas frecuentes */
+.faq{border-top:1px solid var(--hair);max-width:860px}
+.faq-i{border-bottom:1px solid var(--hair)}
+.faq-i summary{list-style:none;cursor:pointer;padding:22px 36px 22px 0;position:relative;font-size:18px}
+.faq-i summary::-webkit-details-marker{display:none}
+.faq-i summary::after{content:"+";position:absolute;right:4px;top:20px;font-size:22px;color:var(--muted);transition:transform .2s}
+.faq-i[open] summary::after{transform:rotate(45deg)}
+.faq-i div{padding:0 0 24px;color:var(--muted);max-width:720px;line-height:1.65}

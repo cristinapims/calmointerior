@@ -2,11 +2,195 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/estudio", "destination": "/nosotros", "permanent": true },
-    { "source": "/proyecto", "destination": "/proyectos", "permanent": true },
-    { "source": "/agavos", "destination": "/hacienda-agavos", "permanent": true }
+    {
+      "source": "/proyecto",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "kopko"
+        }
+      ],
+      "destination": "/kopko",
+      "permanent": true
+    },
+    {
+      "source": "/proyecto",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "agavos"
+        }
+      ],
+      "destination": "/hacienda-agavos",
+      "permanent": true
+    },
+    {
+      "source": "/proyecto",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "hacienda-agavos"
+        }
+      ],
+      "destination": "/hacienda-agavos",
+      "permanent": true
+    },
+    {
+      "source": "/proyecto",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "bcn00"
+        }
+      ],
+      "destination": "/bcn00",
+      "permanent": true
+    },
+    {
+      "source": "/proyecto",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "casacabo"
+        }
+      ],
+      "destination": "/casacabo",
+      "permanent": true
+    },
+    {
+      "source": "/proyecto",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "d11"
+        }
+      ],
+      "destination": "/d11",
+      "permanent": true
+    },
+    {
+      "source": "/proyecto",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "depto-an"
+        }
+      ],
+      "destination": "/depto-an",
+      "permanent": true
+    },
+    {
+      "source": "/proyecto",
+      "destination": "/proyectos",
+      "permanent": true
+    },
+    {
+      "source": "/estudio",
+      "destination": "/nosotros",
+      "permanent": true
+    },
+    {
+      "source": "/agavos",
+      "destination": "/hacienda-agavos",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/nosotros?lang=en",
+      "permanent": true
+    },
+    {
+      "source": "/studio",
+      "destination": "/nosotros?lang=en",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "destination": "/proyectos?lang=en",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/proyectos",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/servicios?lang=en",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/contacto?lang=en",
+      "permanent": true
+    },
+    {
+      "source": "/quote",
+      "destination": "/cotizar?lang=en",
+      "permanent": true
+    },
+    {
+      "source": "/cotizacion",
+      "destination": "/cotizar",
+      "permanent": true
+    },
+    {
+      "source": "/guides",
+      "destination": "/guias?lang=en",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/notas",
+      "permanent": true
+    },
+    {
+      "source": "/journal",
+      "destination": "/notas",
+      "permanent": true
+    },
+    {
+      "source": "/proyectos/:slug",
+      "destination": "/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/projects/:slug",
+      "destination": "/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/index",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en",
+      "destination": "/?lang=en",
+      "permanent": true
+    },
+    {
+      "source": "/es",
+      "destination": "/",
+      "permanent": true
+    }
   ],
   "headers": [
-    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }] }
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    }
   ]
 }

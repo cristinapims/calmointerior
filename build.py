@@ -117,6 +117,33 @@ def img(src, alt, cls="", eager=False, w=None, h=None):
     return f'<img src="{src}" alt="{escape(alt)}"{dims}{" class=" + chr(34) + cls + chr(34) if cls else ""} loading="{"eager" if eager else "lazy"}" decoding="async">'
 
 
+def faq(items):
+    """items: [(pregunta_es, pregunta_en, respuesta_es, respuesta_en)] → (html, json-ld)"""
+    html = "".join(f'<details class="faq-i"><summary>{bi(q, qe)}</summary>{bi(a, ae, "div")}</details>' for q, qe, a, ae in items)
+    ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, _, a, _ in items]}
+    return f'<div class="faq">{html}</div>', ld
+
+
+SERVICE_FAQ = [
+    ("¿Cuánto cuesta contratar a Calmo Interior?", "How much does Calmo Interior cost?",
+     "La asesoría por espacio cuesta MX$8,000 por un espacio de hasta 30 m² (MX$300/m²). El proyecto integral cuesta MX$450/m², desde MX$15,000, y empieza con una llamada de descubrimiento de MX$1,200. En el cotizador ves tu precio aproximado al momento.",
+     "The per-space consultation is US$450 for one space up to 30 m² (US$17/m²). Full interior design is US$25/m², from US$840, and starts with a US$70 discovery call. The quote form shows your approximate price right away."),
+    ("¿Trabajan fuera de Guadalajara?", "Do you work outside Guadalajara?",
+     "Sí. El estudio está en Guadalajara y trabaja a distancia en todo México y el extranjero; tenemos proyectos en Estados Unidos, Guatemala y España.",
+     "Yes. The studio is in Guadalajara and works remotely across Mexico and abroad; we have projects in the United States, Guatemala and Spain."),
+    ("¿Cuánto tarda?", "How long does it take?",
+     "La asesoría por espacio se entrega en 10 días hábiles después de la sesión. El proyecto integral toma de 4 a 8 semanas según el tamaño.",
+     "The per-space consultation is delivered within 10 business days after the session. Full interior design takes 4 to 8 weeks depending on size."),
+    ("¿Incluye la obra y los muebles?", "Are construction and furniture included?",
+     "No. Si quieres, supervisamos la obra (se cotiza según ubicación y alcance) y compramos el mobiliario por ti con un 15% sobre su valor.",
+     "No. If you like, we supervise the work (quoted by location and scope) and buy the furniture for you for 15% of its value."),
+    ("¿Cómo se paga y se agenda?", "How do I pay and book?",
+     "Al terminar el cotizador eliges fecha y hora en el calendario y pagas con tarjeta. Tu lugar queda apartado cuando se completa el pago. Si cancelas con 2 días hábiles de anticipación, se reembolsa.",
+     "At the end of the quote form you pick a date and time and pay by card. Your slot is held once the payment goes through. Cancel at least 2 business days ahead and it is refunded."),
+]
+
+
 NAV = [("proyectos", "Proyectos", "Projects"), ("servicios", "Servicios", "Services"),
        ("nosotros", "Estudio", "Studio"), ("guias", "Guías", "Guides"), ("contacto", "Contacto", "Contact")]
 
@@ -156,18 +183,23 @@ JSONLD = {
     "founder": {"@type": "Person", "name": "Cristina Pimentel", "jobTitle": "Arquitecta y diseñadora de interiores"},
     "address": {"@type": "PostalAddress", "addressLocality": "Guadalajara", "addressRegion": "Jalisco", "addressCountry": "MX", "streetAddress": "Colomos Providencia"},
     "areaServed": ["Guadalajara", "México", "Estados Unidos", "Guatemala", "España"],
+    "geo": {"@type": "GeoCoordinates", "latitude": 20.7016733, "longitude": -103.3767621},
+    "priceRange": "MX$8,000 – MX$450/m²", "knowsLanguage": ["es", "en"],
     "hasMap": MAPS, "sameAs": [IG, MAPS],
     "makesOffer": [
         {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Asesoría de diseño por espacio"}, "price": "8000", "priceCurrency": "MXN"},
-        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Proyecto integral de interiorismo"}}],
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Proyecto integral de interiorismo"}, "price": "15000", "priceCurrency": "MXN"},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Llamada de descubrimiento"}, "price": "1200", "priceCurrency": "MXN"}],
 }
 
 
-def page(path, title, desc, body, active="", og_img="/assets/img/hero.jpg", scripts="", jsonld=False):
+def page(path, title, desc, body, active="", og_img="/assets/img/hero.jpg", scripts="", jsonld=False, extra_ld=(), og_type="website", noindex=False):
     t_es, t_en = title
     d_es, d_en = desc
     url = SITE + ("/" if path == "index" else "/" + path)
-    ld = f'<script type="application/ld+json">{json.dumps(JSONLD, ensure_ascii=False)}</script>' if jsonld else ""
+    lds = ([JSONLD] if jsonld else []) + list(extra_ld)
+    ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds)
+    robots = '<meta name="robots" content="noindex">' if noindex else ""
     return f'''<!doctype html>
 <html lang="es">
 <head>
@@ -179,7 +211,7 @@ def page(path, title, desc, body, active="", og_img="/assets/img/hero.jpg", scri
 <meta name="desc-es" content="{escape(d_es)}"><meta name="desc-en" content="{escape(d_en)}">
 <link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="es" href="{url}"><link rel="alternate" hreflang="en" href="{url}?lang=en"><link rel="alternate" hreflang="x-default" href="{url}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Calmo Interior">
+{robots}<meta property="og:type" content="{og_type}"><meta property="og:site_name" content="Calmo Interior">
 <meta property="og:title" content="{escape(t_es)}"><meta property="og:description" content="{escape(d_es)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}{og_img}">
 <meta property="og:locale" content="es_MX"><meta property="og:locale:alternate" content="en_US">
@@ -199,6 +231,8 @@ def page(path, title, desc, body, active="", og_img="/assets/img/hero.jpg", scri
 {FOOT}
 <script src="/assets/site.js" defer></script>
 {scripts}
+<script>window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
 '''
@@ -247,8 +281,8 @@ def home():
 <p class="price">{bi("Desde MX$15,000", "From US$840")}</p><a class="link" href="/servicios">{bi("Qué incluye", "What’s included")}</a></div>
 </div></div></section>
 {cta_block()}'''
-    return page("index", ("Calmo Interior · Estudio de interiorismo en Guadalajara", "Calmo Interior · Interior design studio in Guadalajara"),
-                ("Estudio de interiorismo residencial y de hospitalidad en Guadalajara. Proyectos en México y el extranjero, remotos y presenciales. Cotiza tu proyecto en línea.",
+    return page("index", ("Calmo Interior · Diseño de interiores en Guadalajara y en línea", "Calmo Interior · Interior design studio in Guadalajara, Mexico"),
+                ("Estudio de diseño de interiores de la arquitecta Cristina Pimentel en Guadalajara. Casas, departamentos y hospitalidad en México y el extranjero. Asesoría desde MX$8,000; cotiza en línea.",
                  "Residential and hospitality interior design studio in Guadalajara, Mexico. Projects in Mexico and abroad, remote and in person. Get a quote online."),
                 body, jsonld=True)
 
@@ -280,11 +314,18 @@ def project(p, nxt):
 </div><div style="height:clamp(72px,10vw,140px)"></div>
 {cta_block()}'''
     return page(p["slug"], ("%s, %s · Calmo Interior" % (p["name"], p["loc"][0]), "%s, %s · Calmo Interior" % (p["name"], p["loc"][1])),
-                (p["copy"][0][0][:155], p["copy"][1][0][:155]), body, active="proyectos", og_img=og)
+                (p["copy"][0][0][:155], p["copy"][1][0][:155]), body, active="proyectos", og_img=og,
+                extra_ld=[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Proyectos", "item": SITE + "/proyectos"},
+                    {"@type": "ListItem", "position": 2, "name": p["name"], "item": SITE + "/" + p["slug"]}]},
+                    {"@context": "https://schema.org", "@type": "CreativeWork", "name": p["name"], "creator": {"@type": "Organization", "name": "Calmo Interior", "url": SITE + "/"},
+                     "locationCreated": p["loc"][0], "description": p["copy"][0][0],
+                     "image": [SITE + "/assets/img/%s-%d.jpg" % (p["slug"], n) for n, _ in p["gallery"]]}])
 
 
 def services():
     def li(xs): return "<ul>" + "".join(f"<li>{x}</li>" for x in xs) + "</ul>"
+    faq_html, faq_ld = faq(SERVICE_FAQ)
     body = f'''<section class="wrap page-head">{bi("Servicios", "Services", "h1", "page-title")}
 {bi("Dos formas de trabajar con el estudio. Si no sabes cuál es la tuya, el cotizador te lo dice en un par de minutos.", "Two ways to work with the studio. If you’re not sure which one fits, the quote form will tell you in a couple of minutes.", "p")}</section>
 <div class="wrap"><div class="svc">
@@ -314,6 +355,10 @@ def services():
 <div><span class="small">{bi("Y luego", "And then")}</span>{bi("Diseñamos", "We design", "h3")}{bi("Nos vemos por videollamada (o en tu espacio), y recibes tu proyecto en los tiempos acordados.", "We meet on video (or at your space), and you receive your project within the agreed timeline.", "p")}</div>
 </div></div></section>
 
+<section class="sec"><div class="wrap">
+<div class="head">{bi("Preguntas frecuentes", "Frequently asked questions", "h2")}</div>
+{faq_html}</div></section>
+
 <section class="sec paper"><div class="wrap">
 <div class="head">{bi("Extras", "Extras", "h2")}</div>
 <div class="extras">
@@ -323,10 +368,10 @@ def services():
 <div>{bi("Render extra · MX$1,500", "Extra rendering · US$85", "h3")}{bi("Una vista adicional de tu espacio.", "One additional view of your space.", "p")}</div>
 </div></div></section>
 {cta_block()}'''
-    return page("servicios", ("Servicios · Calmo Interior", "Services · Calmo Interior"),
+    return page("servicios", ("Servicios y precios de diseño de interiores · Calmo Interior", "Interior design services and prices · Calmo Interior"),
                 ("Asesoría remota de diseño por espacio desde MX$8,000 y proyecto integral de interiorismo desde MX$15,000. Cotiza en línea y agenda.",
                  "Remote per-space design consultation from US$450 and full interior design from US$840. Get a quote online and book."),
-                body, active="servicios")
+                body, active="servicios", extra_ld=[faq_ld])
 
 
 def about():
@@ -404,6 +449,13 @@ def quote():
                 body, scripts='<script src="/assets/cotizar.js" defer></script>')
 
 
+def notfound():
+    body = f'''<section class="wrap page-head">{bi("No encontramos esta página", "We couldn’t find this page", "h1", "page-title")}
+{bi("Puede que haya cambiado de dirección. Estas te pueden servir:", "It may have moved. These might help:", "p")}
+<p style="display:flex;gap:28px;flex-wrap:wrap;margin-top:28px"><a class="link" href="/proyectos">{bi("Proyectos", "Projects")}</a><a class="link" href="/servicios">{bi("Servicios", "Services")}</a><a class="link" href="/cotizar">{bi("Cotiza tu proyecto", "Get a quote")}</a></p></section>'''
+    return page("404", ("Página no encontrada · Calmo Interior", "Page not found · Calmo Interior"), ("", ""), body, noindex=True)
+
+
 def sitemap(paths):
     urls = "".join(f"<url><loc>{SITE}{'/' if p == 'index' else '/' + p}</loc></url>" for p in paths)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n'
@@ -417,9 +469,11 @@ def main():
         if missing:
             raise SystemExit("Faltan fotos de %s: %s" % (p["slug"], missing))
         out[p["slug"]] = project(p, PROJECTS[(i + 1) % len(PROJECTS)])
+    pages = list(out.keys())
+    out["404"] = notfound()
     for name, html in out.items():
         (ROOT / f"{name}.html").write_text(html, encoding="utf-8")
-    (ROOT / "sitemap.xml").write_text(sitemap(out.keys()), encoding="utf-8")
+    (ROOT / "sitemap.xml").write_text(sitemap(pages), encoding="utf-8")
     print(f"Listo: {len(out)} páginas")
 
 
