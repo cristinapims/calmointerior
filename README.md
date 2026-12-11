@@ -19,3 +19,9 @@ La fecha solo se aparta cuando se paga en Cal.com.
 
 El proyecto de Vercel que tiene el dominio debe estar conectado a este repo
 (GitHub `cristinapims/calmointerior`, rama `main`). Cada `git push` publica.
+
+## Avisar a Bing de páginas nuevas (IndexNow)
+
+Después de publicar, corre (cambia la URL):
+
+    curl -X POST https://api.indexnow.org/indexnow -H "Content-Type: application/json" -d '{"host":"www.calmointerior.com","key":"95e4d91209c84d25b83480207726ece5","urlList":["https://www.calmointerior.com/notas/NUEVA"]}'
