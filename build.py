@@ -13,6 +13,7 @@ El orden de PROJECTS es el orden en que aparecen en el sitio.
 from html import escape
 from pathlib import Path
 import json
+from notas import NOTES
 
 ROOT = Path(__file__).parent
 SITE = "https://www.calmointerior.com"
@@ -145,7 +146,7 @@ SERVICE_FAQ = [
 
 
 NAV = [("proyectos", "Proyectos", "Projects"), ("servicios", "Servicios", "Services"),
-       ("nosotros", "Estudio", "Studio"), ("guias", "Guías", "Guides"), ("contacto", "Contacto", "Contact")]
+       ("nosotros", "Estudio", "Studio"), ("notas", "Notas", "Notes"), ("contacto", "Contacto", "Contact")]
 
 
 def nav(active):
@@ -167,7 +168,7 @@ FOOT = f'''<footer class="foot"><div class="wrap foot-in">
 <p>{bi("Estudio de interiorismo en Guadalajara. Proyectos residenciales y de hospitalidad en México y el extranjero.", "Interior design studio in Guadalajara. Residential and hospitality projects in Mexico and abroad.")}</p></div>
 <div><h4>{bi("Sitio", "Site")}</h4><ul>
 <li><a href="/proyectos">{bi("Proyectos", "Projects")}</a></li><li><a href="/servicios">{bi("Servicios", "Services")}</a></li>
-<li><a href="/nosotros">{bi("Estudio", "Studio")}</a></li><li><a href="/guias">{bi("Guías", "Guides")}</a></li></ul></div>
+<li><a href="/nosotros">{bi("Estudio", "Studio")}</a></li><li><a href="/notas">{bi("Notas", "Notes")}</a></li><li><a href="/guias">{bi("Guías", "Guides")}</a></li></ul></div>
 <div><h4>{bi("Empezar", "Start")}</h4><ul>
 <li><a href="/cotizar">{bi("Cotiza tu proyecto", "Get a quote")}</a></li><li><a href="/contacto">{bi("Contacto", "Contact")}</a></li></ul></div>
 <div><h4>{bi("Estudio", "Studio")}</h4><ul>
@@ -449,6 +450,54 @@ def quote():
                 body, scripts='<script src="/assets/cotizar.js" defer></script>')
 
 
+MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+
+
+def fecha(d):
+    y, m, dd = d.split("-")
+    return "%d de %s de %s" % (int(dd), MESES[int(m) - 1], y)
+
+
+def notes_index():
+    items = "".join(f'''<a class="note-card reveal" href="/notas/{n["slug"]}"><figure>{img("/assets/img/%s.jpg" % n["img"], n["title"])}</figure>
+<div><span class="small muted">{fecha(n["date"])}</span><h2>{n["title"]}</h2><p>{n["desc"]}</p></div></a>''' for n in NOTES)
+    body = f'''<section class="wrap page-head">{bi("Notas", "Notes", "h1", "page-title")}
+{bi("Respuestas claras a lo que más nos preguntan: precios, procesos y cómo elegir. Por la arquitecta Cristina Pimentel.", "Clear answers to what we get asked most: prices, process and how to choose. By architect Cristina Pimentel. Written in Spanish.", "p")}</section>
+<section class="sec tight" style="padding-top:0"><div class="wrap notes">{items}</div></section>
+{cta_block()}'''
+    ld = {"@context": "https://schema.org", "@type": "Blog", "name": "Notas · Calmo Interior", "url": SITE + "/notas",
+          "blogPost": [{"@type": "BlogPosting", "headline": n["title"], "url": SITE + "/notas/" + n["slug"], "datePublished": n["date"]} for n in NOTES]}
+    return page("notas", ("Notas sobre diseño de interiores · Calmo Interior", "Interior design notes · Calmo Interior"),
+                ("Precios, procesos y guías claras de diseño de interiores, por la arquitecta Cristina Pimentel de Calmo Interior, Guadalajara.",
+                 "Interior design prices, process and clear guides by architect Cristina Pimentel of Calmo Interior, Guadalajara."),
+                body, active="notas", extra_ld=[ld])
+
+
+def note(n):
+    faq_items = [(q, q, a, a) for q, a in n["faq"]]
+    faq_html, faq_ld = faq(faq_items)
+    url = SITE + "/notas/" + n["slug"]
+    body = f'''<article class="wrap note">
+<a class="link" href="/notas" style="margin-bottom:28px">← Notas</a>
+<h1>{n["title"]}</h1>
+<p class="small muted note-by">Por Cristina Pimentel, arquitecta · Calmo Interior · {fecha(n["date"])}</p>
+<figure class="note-img">{img("/assets/img/%s.jpg" % n["img"], n["title"], eager=True)}</figure>
+<div class="note-body">{n["body"]}
+<h2>Preguntas frecuentes</h2>{faq_html}</div>
+</article><div style="height:clamp(56px,8vw,110px)"></div>
+{cta_block()}'''
+    art = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": n["title"], "description": n["desc"],
+           "datePublished": n["date"], "dateModified": n["date"], "inLanguage": "es-MX", "mainEntityOfPage": url,
+           "image": SITE + "/assets/img/%s.jpg" % n["img"],
+           "author": {"@type": "Person", "name": "Cristina Pimentel", "jobTitle": "Arquitecta y diseñadora de interiores", "url": SITE + "/nosotros"},
+           "publisher": {"@type": "Organization", "name": "Calmo Interior", "logo": {"@type": "ImageObject", "url": SITE + "/favicon.png"}}}
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Notas", "item": SITE + "/notas"},
+        {"@type": "ListItem", "position": 2, "name": n["title"], "item": url}]}
+    return page("notas/" + n["slug"], (n["title"] + " · Calmo Interior", n["title"] + " · Calmo Interior"), (n["desc"], n["desc"]),
+                body, active="notas", og_img="/assets/img/%s.jpg" % n["img"], extra_ld=[art, faq_ld, crumbs], og_type="article")
+
+
 def notfound():
     body = f'''<section class="wrap page-head">{bi("No encontramos esta página", "We couldn’t find this page", "h1", "page-title")}
 {bi("Puede que haya cambiado de dirección. Estas te pueden servir:", "It may have moved. These might help:", "p")}
@@ -469,10 +518,15 @@ def main():
         if missing:
             raise SystemExit("Faltan fotos de %s: %s" % (p["slug"], missing))
         out[p["slug"]] = project(p, PROJECTS[(i + 1) % len(PROJECTS)])
+    out["notas"] = notes_index()
+    (ROOT / "notas").mkdir(exist_ok=True)
+    for n in NOTES:
+        out["notas/" + n["slug"]] = note(n)
     pages = list(out.keys())
     out["404"] = notfound()
     for name, html in out.items():
-        (ROOT / f"{name}.html").write_text(html, encoding="utf-8")
+        dest = ROOT / ("notas/index.html" if name == "notas" else f"{name}.html")
+        dest.write_text(html, encoding="utf-8")
     (ROOT / "sitemap.xml").write_text(sitemap(pages), encoding="utf-8")
     print(f"Listo: {len(out)} páginas")
 
