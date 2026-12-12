@@ -7,6 +7,55 @@ Usa solo datos reales del estudio (precios, proyectos, procesos).
 
 NOTES = [
     dict(
+        slug="diseno-de-interiores-en-barcelona",
+        title="Diseño de interiores en Barcelona desde México: cómo trabajamos un piso a distancia",
+        desc="Cómo diseñamos un piso en Barcelona desde Calmo Interior: el caso BCN00, qué se define en un proyecto de acabados, iluminación y mobiliario, y precios en dólares.",
+        date="2026-12-12", img="bcn00-2",
+        body="""
+<p class="lead">Calmo Interior diseña pisos en España a distancia, desde nuestro estudio en Guadalajara. Un solo espacio cuesta <b>US$450</b> y el piso completo <b>US$25 por metro cuadrado</b>, desde US$840. Te cuento cómo, con BCN00, un piso que diseñamos en Barcelona.</p>
+
+<h2>BCN00, Barcelona</h2>
+<p><a href="/bcn00">BCN00</a> es un piso de 2025 donde el material, la luz y la composición marcan cómo se vive cada espacio. El alcance fue acabados, iluminación, mobiliario y decoración.</p>
+<p>Acabados naturales, texturas discretas y mobiliario de líneas limpias, con una distribución que da continuidad entre áreas. Acabados, iluminación, mobiliario y decoración se especificaron como una sola decisión de diseño.</p>
+
+<h2>Por qué decidirlo todo junto</h2>
+<p>En un piso los espacios se continúan unos en otros. Si el suelo, la luz y los muebles se eligen por separado, cada cuarto cuenta algo distinto. En BCN00 la paleta de materiales y la iluminación se pensaron a la vez que el mobiliario, para que el piso se lea como un solo lugar.</p>
+
+<h2>Cómo funciona a distancia</h2>
+<ul>
+<li><b>Videollamadas</b> para conocer el piso y cómo lo vives.</li>
+<li><b>Planos, medidas y fotos</b> que nos compartes; con eso trabajamos la distribución.</li>
+<li><b>Renders y especificaciones</b> para aprobar cada decisión antes de comprar o construir.</li>
+<li><b>Pago con tarjeta</b> desde el cotizador.</li>
+</ul>
+<p>Trabajamos así con clientes en España, Estados Unidos, Guatemala y México. La obra y los muebles se pagan aparte, directo a quien los hace o los vende.</p>
+
+<h2>Precios</h2>
+<table>
+<tr><th></th><th>Asesoría por espacio</th><th>Proyecto integral</th></tr>
+<tr><td>En dólares</td><td>US$17/m², mínimo US$450</td><td>US$25/m², mínimo US$840</td></tr>
+<tr><td>En pesos mexicanos</td><td>MX$300/m², mínimo MX$8,000</td><td>MX$450/m², mínimo MX$15,000</td></tr>
+<tr><td>Para</td><td>Un espacio de hasta 30 m² que ejecutas tú</td><td>Un piso completo o una reforma</td></tr>
+<tr><td>Entrega</td><td>10 días hábiles</td><td>De 4 a 8 semanas</td></tr>
+</table>
+<p>Ejemplos con el mismo cálculo del cotizador:</p>
+<ul>
+<li><b>Un salón de 25 m²</b>, asesoría: US$450.</li>
+<li><b>Un piso de 70 m²</b>, proyecto integral: US$1,750.</li>
+<li><b>Un piso de 120 m²</b>, proyecto integral: US$3,000.</li>
+</ul>
+<p>Tu precio exacto sale en el <a href="/cotizar">cotizador</a>, en pesos y en dólares, y ahí eliges con qué moneda pagar.</p>
+""",
+        faq=[
+            ("¿Hacen diseño de interiores en Barcelona?",
+             "Sí. Diseñamos BCN00, un piso en Barcelona, a distancia desde Guadalajara. Trabajamos por videollamada con clientes en España, Estados Unidos, Guatemala y México."),
+            ("¿Cuánto cuesta diseñar un piso completo?",
+             "El proyecto integral cuesta US$25 por metro cuadrado con un mínimo de US$840. Un piso de 70 m² sale en US$1,750. La obra y los muebles se pagan aparte."),
+            ("¿En qué moneda se paga?",
+             "Con tarjeta, en dólares o en pesos mexicanos, desde el cotizador."),
+        ],
+    ),
+    dict(
         slug="remote-interior-design-new-build-home",
         lang="en",
         title="Remote interior design for a new-build home in the US: how we worked KOPKO in Florida",
